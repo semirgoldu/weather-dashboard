@@ -42,7 +42,7 @@ export async function geocode(city: string): Promise<GeoLocation[]> {
   const res = await fetch(url);
   const data = await res.json();
   if (!data.results) return [];
-  return data.results.map((r: any) => ({
+  return data.results.map((r: { name: string; country: string; latitude: number; longitude: number }) => ({
     name: r.name,
     country: r.country,
     latitude: r.latitude,
